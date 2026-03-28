@@ -1,26 +1,26 @@
 endpoints:
   - name: Health Check
     method: GET
-    url: http://localhost:8000/health
+    url: http://mock-api:8000/health
     expected_status: 200
 
   - name: Not Found Test
     method: GET
-    url: http://localhost:8000/users/0
+    url: http://mock-api:8000/users/0
     expected_status: 404
 
   - name: Slow Endpoint
     method: GET
-    url: http://localhost:8000/slow
+    url: http://mock-api:8000/slow
     expected_status: 200
 
   - name: Valid User
     method: GET
-    url: http://localhost:8000/users/1
+    url: http://mock-api:8000/users/1
     expected_status: 200
     schema: UserSchema
 
   - name: Broken Endpoint
     method: GET
-    url: http://localhost:8000/doesnotexist
+    url: http://mock-api:8000/doesnotexist
     expected_status: 200
